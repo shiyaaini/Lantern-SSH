@@ -205,7 +205,7 @@ export function Files({s,peers=[],toast}:{s:Session;peers?:Session[];toast:Notif
     }catch(e){setError(errorText(e));toast(errorText(e))}
     finally{setBusy(false);setTransfer(null)}
   }
-  useEffect(()=>{void request('list','')},[])
+  useEffect(()=>{void request('list',s.fileDir||'')},[])
   useEffect(()=>{
     if(!copying)return
     if(!peers.some(p=>p.id===copyTo)){
