@@ -7,7 +7,7 @@
 <p align="center"><strong>在 Windows 上连接、监控和维护 Linux 服务器</strong></p>
 
 <p align="center">
-  v1.0.1 &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; 中文界面 &nbsp;·&nbsp; 安装版与免安装版
+  v1.0.2 &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; 中文界面 &nbsp;·&nbsp; 安装版与免安装版
 </p>
 
 <p align="center">
@@ -22,16 +22,16 @@
 
 Lantern SSH 把多标签终端、SFTP 文件管理和系统监控放在同一个窗口。切换会话时，右侧监控和底部工具会跟随当前主机。可以直接用命令行工作，也可以让 AI 助手检查磁盘、分析报错或安装软件。
 
-*截图来自 v1.0.1 桌面端。主机、监控数据、终端输出和模型回复均使用本地演示数据。*
+*截图来自 v1.0.2 桌面端。主机、监控数据、终端输出和模型回复均使用本地演示数据。*
 
 ## 快速开始
 
-在 GitHub **Releases** 中选择 `v1.0.1`，按使用方式下载一个文件。两种版本都已包含运行环境，无需另装 Node.js。
+在 GitHub **Releases** 中选择 `v1.0.2`，按使用方式下载一个文件。两种版本都已包含运行环境，无需另装 Node.js。
 
 | 版本 | 文件 | 启动方式 |
 | --- | --- | --- |
-| 安装版 | `Lantern-SSH-1.0.1-Setup.exe` | 运行安装向导，选择安装目录，从开始菜单打开 |
-| 免安装版 | `Lantern-SSH-1.0.1-win-x64.zip` | 解压整个目录，打开 `Lantern SSH.exe`，保留同目录的 DLL 和 `resources` |
+| 安装版 | `Lantern-SSH-1.0.2-Setup.exe` | 运行安装向导，选择安装目录，从开始菜单打开 |
+| 免安装版 | `Lantern-SSH-1.0.2-win-x64.zip` | 解压整个目录，打开 `Lantern SSH.exe`，保留同目录的 DLL 和 `resources` |
 
 1. 点击左上角 **＋** 或按 `Ctrl + Shift + T`。分别填写主机地址、端口和用户名。
 2. 选择密码或本机 SSH 私钥，点击 **保存并连接**。只想先整理主机时，选择 **仅保存**。

@@ -113,7 +113,11 @@ async function packageWindows(){
     filter:file=>fs.statSync(file).isDirectory()||/\.(?:png|md)$/i.test(file)})
   assertCleanPackage(out)
   fs.mkdirSync(assets,{recursive:true})
-  fs.writeFileSync(path.join(assets,'icon.png'),icon(256))
+  const png=icon(256)
+  fs.writeFileSync(path.join(assets,'icon.png'),png)
+  // 供独立编辑窗口等 BrowserWindow 使用，避免显示 Electron 默认图标
+  fs.writeFileSync(path.join(app,'desktop','icon.png'),png)
+  fs.writeFileSync(path.join(root,'desktop','icon.png'),png)
   console.log('Built',path.join(out,pkg.productName+'.exe'))
   console.log('Credentials stay in %APPDATA%\\Lantern SSH and are not packaged.')
   const builderCli=require.resolve('electron-builder/cli.js')

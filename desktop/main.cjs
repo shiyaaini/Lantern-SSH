@@ -16,6 +16,10 @@ process.on('uncaughtException', err => {
 
 const root = path.join(__dirname, '../dist/index.html')
 const vault = path.join(app.getPath('userData'), 'vault.json')
+const windowIcon = [
+  path.join(__dirname, 'icon.png'),
+  path.join(__dirname, '../build/icon.png'),
+].find(file => fs.existsSync(file))
 let win, db
 const editors = new Map()
 function save() {
@@ -190,7 +194,7 @@ handle('open-editor', async draft => {
   const child = new BrowserWindow({
     width: 980, height: 740, minWidth: 560, minHeight: 400,
     title: draft.name + ' — Lantern SSH',
-    backgroundColor: '#101218', show: false,
+    icon: windowIcon, backgroundColor: '#101218', show: false,
     webPreferences: {preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true}
   })
   const editorId = child.webContents.id
@@ -239,7 +243,7 @@ app.whenReady().then(async () => {
   }
   Menu.setApplicationMenu(null)
   win = new BrowserWindow({width:1460, height:930, minWidth:1000, minHeight:650,
-    frame:false, show:false, backgroundColor:'#101218',
+    frame:false, show:false, icon:windowIcon, backgroundColor:'#101218',
     webPreferences:{preload:path.join(__dirname,'preload.cjs'), contextIsolation:true, nodeIntegration:false, sandbox:true}
   })
   win.webContents.setWindowOpenHandler(() => ({action:'deny'}))

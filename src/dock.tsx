@@ -68,7 +68,7 @@ export function Dock({s,peers=[],tab,change,logs,run,send,replay,toast,record,cl
         <Logo name={r.id} size={31}/><span>{r.title}</span>
       </button>)}
     </div>}
-    {tab===1&&(s?.state==='ready'?<Files s={s} peers={peers} key={s.id} toast={toast}/>:<Empty>请先连接主机</Empty>)}
+    {tab===1&&(s?.state==='ready'?<Files s={s} peers={peers} key={s.id} toast={toast} record={record}/>:<Empty>请先连接主机</Empty>)}
     {tab===6&&(s?.state==='ready'?<Processes s={s} key={s.id} toast={toast} record={record}/>:<Empty>连接主机后可查看和结束进程</Empty>)}
     {tab===4&&(s?.state==='ready'?<Ports s={s} key={s.id} toast={toast} record={record}/>:<Empty>连接主机后可查看监听端口和入站规则</Empty>)}
     {tab===2&&<Snippets send={send} toast={toast}/>}
