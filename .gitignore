@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+.testing/
+*.log
+.env*
+vault.json
+vault.json.tmp
+*.ppk
+*.pem
+*.key
+id_rsa
+id_ed25519
+lantern-host*.json

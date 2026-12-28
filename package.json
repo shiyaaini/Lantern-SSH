@@ -1,0 +1,87 @@
+{
+  "name": "lantern-ssh",
+  "productName": "Lantern SSH",
+  "version": "1.0.1",
+  "description": "SSH terminal and server management workspace",
+  "author": "Lantern SSH",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.cjs",
+    "package": "npm run build && node scripts/package.cjs",
+    "dist": "npm run package",
+    "test:ui": "node tests/ui.cjs",
+    "test:profiles": "node tests/profiles.cjs"
+  },
+  "build": {
+    "appId": "com.lantern.ssh",
+    "productName": "Lantern SSH",
+    "copyright": "Lantern SSH",
+    "directories": {
+      "output": "release/installer",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Lantern-SSH-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lantern SSH",
+      "uninstallDisplayName": "Lantern SSH",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-yaml": "^6.1.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@lezer/highlight": "^1.2.5",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/addon-unicode11": "^0.9.0",
+    "@xterm/xterm": "^6.0.0",
+    "codemirror": "^6.0.2",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^0.546.0",
+    "playwright-core": "^1.56.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "resedit": "^2.0.3",
+    "simple-icons": "^15.14.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  }
+}
